@@ -1,4 +1,6 @@
 # Globant-Challenge-Flask-Python-SQLITE
+
+> **Evolución:** este repositorio conserva la solución original (v1, en la raíz) y una versión orientada a producción en [`v2/`](v2/). Qué cambió y por qué: [EVOLUCION.md](EVOLUCION.md).
 Globant’s Data Engineering Coding Challenge
 Este proyecto resuelve el desafío de codificación de Ingeniería de Datos de Globant. Consiste en una aplicación Flask que maneja la migración de datos desde archivos CSV a una base de datos SQLite y proporciona métricas específicas sobre los datos migrados.
 

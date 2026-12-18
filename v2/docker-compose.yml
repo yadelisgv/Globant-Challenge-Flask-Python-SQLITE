@@ -1,0 +1,37 @@
+# Entorno local completo de la v2: API + worker + PostgreSQL + Redis.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: hr
+    ports: ["5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d hr"]
+      interval: 5s
+      retries: 10
+  redis:
+    image: redis:7
+  api:
+    build: .
+    environment: &env
+      DATABASE_URL: postgresql+psycopg://app:app@db:5432/hr
+      REDIS_URL: redis://redis:6379/0
+      RAW_STORAGE_DIR: /data/raw
+      API_KEY: ${API_KEY:-change-me}
+    volumes: ["raw:/data/raw"]
+    ports: ["8000:8000"]
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_started}
+  worker:
+    build: .
+    command: ["python", "-m", "app.worker"]
+    environment: *env
+    volumes: ["raw:/data/raw"]
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_started}
+volumes:
+  raw:
