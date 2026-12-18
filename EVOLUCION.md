@@ -1,6 +1,6 @@
 # Evolución del proyecto: de v1 a v2
 
-La solución original del reto (**v1**) se conserva intacta en la raíz del repositorio y en el tag `v1.0-original`. La nueva versión (**v2**) está en [`v2/`](v2/). Este documento explica qué estaba mal en v1, cómo se corrigió y por qué.
+La solución original del reto (**v1**) se conserva intacta en la raíz del repositorio y en la rama `v1-original`. La nueva versión (**v2**) está en [`v2/`](v2/). Este documento explica qué estaba mal en v1, cómo se corrigió y por qué.
 
 ## 1. Arquitectura v1 (original)
 
